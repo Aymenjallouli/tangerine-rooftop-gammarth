@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tangerine Rooftop — Bar en Terrasse à Gammarth, Tunis</title>
+  <meta name="description" content="Tangerine Rooftop, bar en terrasse à Gammarth. Couchers de soleil sur la Méditerranée, cocktails signature et nuits électriques. Ouvert tous les soirs dès 18h.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #07070E;
+      --bg-2:      #0F0F1A;
+      --bg-card:   #111120;
+      --brand:     #FF6B1A;
+      --brand-dim: rgba(255,107,26,.15);
+      --amber:     #FFB347;
+      --text:      #F4F0EB;
+      --muted:     #7A7272;
+      --border:    rgba(255,107,26,.15);
+      --border-hi: rgba(255,107,26,.4);
+      --nav-h:     72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; font-weight: 800; line-height: 1.08; }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem,5vw,4rem);
+      transition: background .35s, backdrop-filter .35s, border-color .35s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(7,7,14,.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1.1rem; letter-spacing: .06em; text-decoration: none;
+      color: var(--text); text-transform: uppercase;
+    }
+    .nav-logo em { color: var(--brand); font-style: normal; }
+    .nav-list { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-list a {
+      font-size: .8rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-list a:hover { color: var(--brand); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .5rem 1.25rem;
+      background: var(--brand); color: #fff;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+      transition: background .2s, box-shadow .3s;
+    }
+    .nav-cta:hover { background: var(--amber); box-shadow: 0 0 28px rgba(255,107,26,.55); }
+
+    /* hamburger */
+    .burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+    .burger span { display: block; width: 22px; height: 2px; background: var(--text); transition: transform .3s, opacity .3s; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mob-menu {
+      display: none; position: fixed;
+      top: var(--nav-h); inset-inline: 0;
+      background: rgba(7,7,14,.97); border-bottom: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem,5vw,4rem);
+      flex-direction: column; gap: 0; z-index: 99;
+    }
+    .mob-menu.open { display: flex; }
+    .mob-menu a {
+      display: block; padding: 1rem 0;
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+      letter-spacing: .04em; text-decoration: none; color: var(--text);
+      border-bottom: 1px solid var(--border); transition: color .2s;
+    }
+    .mob-menu a:last-child { border-bottom: none; }
+    .mob-menu a:hover { color: var(--brand); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: flex-end;
+      padding: 0 clamp(1.5rem,6vw,6rem) clamp(3.5rem,7vh,6rem);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAEVL6TFUXKiroyswhPGeAyh-iOsHICEKtfFRZTnWrQ3zFCItt17zG_7uOmj3v0iyBK9rY-CQyuKcraAbcS8dxsVohrwoos6EbgDP9E8WxB2Nb_2dpJRdBNqL_gH4T7oHVQFBwwh=w1000-h1000-c-n') center/cover no-repeat;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7,7,14,.25)  0%,
+        rgba(7,7,14,.05) 25%,
+        rgba(7,7,14,.35) 55%,
+        rgba(7,7,14,.92) 85%,
+        rgba(7,7,14,1)  100%
+      );
+    }
+    /* ambient glow orbs — neon atmosphere signature */
+    .hero-orb {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-orb::before {
+      content: '';
+      position: absolute; top: 18%; left: 8%;
+      width: clamp(200px,35vw,500px); height: clamp(200px,35vw,500px);
+      background: radial-gradient(circle, rgba(255,107,26,.14) 0%, transparent 68%);
+      filter: blur(30px);
+      animation: orbPulse 4.5s ease-in-out infinite;
+    }
+    .hero-orb::after {
+      content: '';
+      position: absolute; bottom: 25%; right: 12%;
+      width: clamp(150px,25vw,380px); height: clamp(150px,25vw,380px);
+      background: radial-gradient(circle, rgba(255,179,71,.09) 0%, transparent 68%);
+      filter: blur(50px);
+      animation: orbPulse 6.5s ease-in-out infinite reverse;
+    }
+    @keyframes orbPulse {
+      0%,100% { opacity: .55; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.18); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: clamp(.65rem,1.2vw,.8rem); font-weight: 600;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--brand);
+      margin-bottom: .9rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--brand); }
+
+    .hero-h1 {
+      font-size: clamp(3.8rem,13vw,10rem);
+      letter-spacing: -.02em; line-height: .92;
+      margin-bottom: .12em;
+    }
+    .hero-h1-line1 {
+      display: block; color: var(--brand);
+      /* SIGNATURE: neon glow pulse */
+      animation: neonGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes neonGlow {
+      0%,100% { text-shadow: 0 0 28px rgba(255,107,26,.45), 0 0 60px rgba(255,107,26,.18); }
+      50%      { text-shadow: 0 0 48px rgba(255,107,26,.75), 0 0 100px rgba(255,107,26,.35), 0 0 140px rgba(255,107,26,.12); }
+    }
+    .hero-h1-line2 {
+      display: block; color: rgba(244,240,235,.88);
+      font-size: clamp(1.6rem,5.5vw,4rem);
+      letter-spacing: .18em; font-weight: 700;
+    }
+    .hero-tagline {
+      font-size: clamp(.95rem,2vw,1.2rem); font-weight: 300;
+      color: rgba(244,240,235,.65); max-width: 480px;
+      margin: 1.6rem 0 2.4rem; line-height: 1.7;
+    }
+    .hero-row { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .875rem 1.875rem;
+      background: var(--brand); color: #fff;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+      transition: background .25s, box-shadow .3s, transform .2s;
+      min-height: 44px;
+    }
+    .btn-primary:hover {
+      background: var(--amber);
+      box-shadow: 0 0 32px rgba(255,107,26,.6), 0 0 64px rgba(255,107,26,.2);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .875rem 1.875rem;
+      background: transparent; color: var(--text);
+      border: 1px solid rgba(244,240,235,.28);
+      font-family: 'Syne', sans-serif; font-weight: 600;
+      font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; transition: border-color .25s, color .25s, transform .2s;
+      min-height: 44px;
+    }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
+
+    .rating-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .5rem 1rem;
+      background: rgba(244,240,235,.07); border: 1px solid rgba(244,240,235,.12);
+      backdrop-filter: blur(8px);
+    }
+    .rating-stars { color: var(--amber); font-size: .9rem; }
+    .rating-score { font-family: 'Syne', sans-serif; font-weight: 800; font-size: .95rem; }
+    .rating-count { font-size: .75rem; color: var(--muted); }
+
+    .scroll-cue {
+      position: absolute; bottom: 2.25rem; right: clamp(1.5rem,6vw,6rem);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--muted); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, var(--brand), transparent);
+      animation: scrollDrop 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollDrop {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      49%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: .3; }
+    }
+
+    /* ─── WAVE DIVIDERS ─── */
+    .wave { display: block; overflow: hidden; line-height: 0; }
+    .wave svg { display: block; width: 100%; }
+
+    /* ─── SECTION BASE ─── */
+    .section { padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem); }
+    .inner { max-width: 1200px; margin: 0 auto; }
+    .sec-eyebrow {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .7rem; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--brand); margin-bottom: .9rem;
+    }
+    .sec-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--brand); }
+    .sec-title {
+      font-size: clamp(2rem,5vw,3.6rem);
+      color: var(--text); margin-bottom: 1.1rem;
+    }
+    .sec-sub {
+      font-size: clamp(.95rem,1.8vw,1.1rem);
+      color: var(--muted); line-height: 1.75; max-width: 560px;
+    }
+    .sec-hd { margin-bottom: clamp(2.5rem,5vw,4rem); }
+
+    /* ─── ABOUT ─── */
+    .about { background: var(--bg-2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem,6vw,6rem); align-items: center;
+    }
+    .about-img-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.82) saturate(.85);
+      transition: transform .8s ease, filter .8s ease;
+    }
+    .about-img-wrap:hover img { transform: scale(1.04); filter: brightness(.9) saturate(1); }
+    .about-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      border: 1px solid var(--border-hi); pointer-events: none;
+    }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: var(--brand); padding: 1.1rem 1.5rem;
+    }
+    .about-badge-num {
+      display: block; font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800; color: #fff; line-height: 1;
+    }
+    .about-badge-lbl {
+      display: block; font-size: .65rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.8); margin-top: .25rem;
+    }
+    .about-text p {
+      color: rgba(244,240,235,.65);
+      font-size: clamp(.95rem,1.5vw,1.05rem); line-height: 1.82;
+      margin-bottom: 1.1rem;
+    }
+    .about-pills {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      list-style: none; margin-top: 1.8rem;
+    }
+    .about-pills li {
+      padding: .35rem .85rem;
+      border: 1px solid var(--border);
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ─── HOURS ─── */
+    .hours { background: var(--bg); }
+    .hours-wrap { max-width: 680px; margin: 0 auto; }
+    .hours-table { border: 1px solid var(--border); }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row:hover { background: rgba(255,107,26,.05); }
+    .hours-day { font-weight: 600; font-size: .9rem; }
+    .hours-time {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .85rem; color: var(--brand); letter-spacing: .05em;
+    }
+    .hours-note {
+      text-align: center; margin-top: 1.5rem;
+      font-size: .8rem; color: var(--muted); line-height: 1.6;
+    }
+
+    /* ─── LA CARTE ─── */
+    .carte { background: var(--bg-2); }
+    .carte-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .carte-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 2rem 1.75rem; position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .carte-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--brand), var(--amber), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .carte-card:hover { border-color: var(--border-hi); transform: translateY(-5px); box-shadow: 0 20px 48px rgba(0,0,0,.45); }
+    .carte-card:hover::before { opacity: 1; }
+    .carte-num {
+      font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+      color: var(--brand-dim); line-height: 1; margin-bottom: .5rem;
+      transition: color .3s;
+    }
+    .carte-card:hover .carte-num { color: rgba(255,107,26,.3); }
+    .carte-icon { margin-bottom: 1.1rem; }
+    .carte-icon svg { width: 28px; height: 28px; stroke: var(--brand); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .carte-title {
+      font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700;
+      color: var(--text); margin-bottom: 1.25rem;
+    }
+    .carte-items { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .carte-items li {
+      font-size: .875rem; color: rgba(244,240,235,.58);
+      padding: .3rem 0 .3rem .75rem; position: relative;
+      border-bottom: 1px solid rgba(255,107,26,.06);
+    }
+    .carte-items li:last-child { border-bottom: none; }
+    .carte-items li::before {
+      content: ''; position: absolute; left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 4px; height: 4px; background: var(--brand);
+      clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--bg); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: .75rem;
+    }
+    .g-item { overflow: hidden; position: relative; }
+    .g-item:nth-child(1) { grid-column: 1 / 7; aspect-ratio: 16/10; }
+    .g-item:nth-child(2) { grid-column: 7 / 13; aspect-ratio: 16/10; }
+    .g-item:nth-child(3) { grid-column: 1 / 5; aspect-ratio: 4/3; }
+    .g-item:nth-child(4) { grid-column: 5 / 13; aspect-ratio: 21/9; }
+    .g-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.78) saturate(.85);
+      transition: transform .7s ease, filter .5s ease;
+    }
+    .g-item:hover img { transform: scale(1.07); filter: brightness(.95) saturate(1.1); }
+    .g-item::after {
+      content: ''; position: absolute; inset: 0;
+      border: 1px solid var(--border); pointer-events: none;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact { background: var(--bg-2); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem,6vw,5rem); align-items: start;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 1.25rem; margin: 2rem 0; }
+    .c-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .c-icon {
+      flex-shrink: 0; width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .c-icon svg { width: 17px; height: 17px; stroke: var(--brand); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .c-label {
+      font-size: .65rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: .2rem;
+    }
+    .c-val { font-size: .95rem; font-weight: 500; }
+    .c-val a { text-decoration: none; color: var(--text); transition: color .2s; }
+    .c-val a:hover { color: var(--brand); }
+    .contact-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+
+    .map-wrap { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.1) brightness(.65); }
+    .map-tint { position: absolute; inset: 0; background: rgba(255,107,26,.07); pointer-events: none; mix-blend-mode: color; }
+    .map-wrap::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--border-hi); pointer-events: none; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #020208;
+      padding: 2.5rem clamp(1.5rem,5vw,4rem);
+      border-top: 1px solid var(--border);
+    }
+    .footer-in {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.25rem;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1rem; letter-spacing: .06em; text-decoration: none;
+      color: var(--text); text-transform: uppercase;
+    }
+    .footer-logo em { color: var(--brand); font-style: normal; }
+    .footer-copy { font-size: .75rem; color: var(--muted); text-align: center; }
+    .footer-nav { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-nav a {
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--muted); transition: color .2s;
+    }
+    .footer-nav a:hover { color: var(--brand); }
+
+    /* ─── FLOATING CTA ─── */
+    .float-cta {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
+      display: flex; flex-direction: column; gap: .6rem;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .4s, transform .4s; pointer-events: none;
+    }
+    .float-cta.show { opacity: 1; transform: none; pointer-events: all; }
+    .f-btn {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .7rem 1.15rem; min-height: 44px;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform .2s, box-shadow .3s;
+    }
+    .f-btn:hover { transform: translateY(-2px); }
+    .f-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .f-call {
+      background: var(--brand); color: #fff;
+      animation: ctaGlow 3s ease-in-out infinite;
+    }
+    .f-wa { background: #25D366; color: #fff; }
+    .f-wa:hover { box-shadow: 0 8px 28px rgba(37,211,102,.45); }
+    @keyframes ctaGlow {
+      0%,100% { box-shadow: 0 4px 18px rgba(255,107,26,.35); }
+      50%      { box-shadow: 0 4px 34px rgba(255,107,26,.65), 0 0 0 4px rgba(255,107,26,.1); }
+    }
+
+    /* ─── REVEAL ANIMATIONS ─── */
+    .rv {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .rv.in { opacity: 1; transform: none; }
+    .rv.d1 { transition-delay: .1s; }
+    .rv.d2 { transition-delay: .2s; }
+    .rv.d3 { transition-delay: .3s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { aspect-ratio: 16/9; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .g-item:nth-child(n) { grid-column: auto !important; aspect-ratio: 4/3 !important; }
+    }
+    @media (max-width: 768px) {
+      .nav-list, .nav-cta { display: none; }
+      .burger { display: flex; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .g-item:nth-child(n) { aspect-ratio: 16/9 !important; }
+      .footer-in { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .footer-nav { flex-wrap: wrap; gap: 1rem; }
+      .hours-row { padding: .85rem 1rem; }
+    }
+    @media (max-width: 480px) {
+      .carte-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+  <a href="#" class="nav-logo">TANGERINE <em>ROOFTOP</em></a>
+  <ul class="nav-list">
+    <li><a href="#experience">L'Expérience</a></li>
+    <li><a href="#carte">La Carte</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+21622222222" class="nav-cta" aria-label="Appeler le Tangerine Rooftop">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.05 1.18 2 2 0 012 .05h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Réserver
+  </a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="mob-menu" id="mobMenu" aria-label="Menu mobile">
+  <a href="#experience">L'Expérience</a>
+  <a href="#carte">La Carte</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:+21622222222" style="color:var(--brand)">+216 22 222 222</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero" aria-label="Tangerine Rooftop — Bar en terrasse à Gammarth">
+  <div class="hero-bg" id="heroBg" role="img" aria-label="Vue depuis la terrasse du Tangerine Rooftop"></div>
+  <div class="hero-grad" aria-hidden="true"></div>
+  <div class="hero-orb" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Bar en Terrasse &middot; Gammarth, Tunis</p>
+    <h1 class="hero-h1">
+      <span class="hero-h1-line1">TANGERINE</span>
+      <span class="hero-h1-line2">ROOFTOP</span>
+    </h1>
+    <p class="hero-tagline">
+      Au sommet de Gammarth, là où le ciel fusionne avec la Méditerranée.
+      Cocktails signature, couchers de soleil et nuits électriques au-dessus de Tunis.
+    </p>
+    <div class="hero-row">
+      <a href="tel:+21622222222" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.05 1.18 2 2 0 012 .05h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Appeler
+      </a>
+      <a href="#carte" class="btn-outline">Découvrir la Carte</a>
+      <div class="rating-badge" role="img" aria-label="Note 3,4 sur 5 — 320 avis">
+        <span class="rating-stars" aria-hidden="true">★★★☆☆</span>
+        <span class="rating-score">3,4</span>
+        <span class="rating-count">· 320 avis</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- wave hero → about -->
+<div class="wave" aria-hidden="true" style="background:transparent">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none" height="64">
+    <path d="M0,32 C360,64 1080,0 1440,32 L1440,64 L0,64 Z" fill="#0F0F1A"/>
+  </svg>
+</div>
+
+<!-- ═══ ABOUT / L'EXPÉRIENCE ═══ -->
+<section class="about section" id="experience" aria-label="L'expérience Tangerine Rooftop">
+  <div class="inner">
+    <div class="about-grid">
+
+      <div class="about-img-wrap rv">
+        <img
+          src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEVL6TFUXKiroyswhPGeAyh-iOsHICEKtfFRZTnWrQ3zFCItt17zG_7uOmj3v0iyBK9rY-CQyuKcraAbcS8dxsVohrwoos6EbgDP9E8WxB2Nb_2dpJRdBNqL_gH4T7oHVQFBwwh=w1000-h1000-c-n"
+          alt="La terrasse du Tangerine Rooftop à Gammarth"
+          loading="lazy"
+        >
+        <div class="about-badge">
+          <span class="about-badge-num">18h</span>
+          <span class="about-badge-lbl">Ouverture chaque soir</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p class="sec-eyebrow rv">Notre Histoire</p>
+        <h2 class="sec-title rv">L'altitude<br>comme art de vivre.</h2>
+        <p class="rv d1">Perché au-dessus de Gammarth, quartier le plus prisé du Grand Tunis, le <strong>Tangerine Rooftop</strong> s'est imposé comme la scène de la nuit tunisienne. Une terrasse suspendue entre mer et lumières, où chaque soirée devient un souvenir.</p>
+        <p class="rv d2">De la magie de la golden hour aux premières heures de la nuit, venez vivre l'atmosphère unique d'un lieu qui repousse les frontières entre ciel et ville — cocktails soignés, musique envoûtante, horizon infini.</p>
+        <ul class="about-pills rv d3" aria-label="Points forts">
+          <li>Vue panoramique Méditerranée</li>
+          <li>Cocktails signature</li>
+          <li>Ambiance musicale</li>
+          <li>Ouvert 7j/7</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- wave about → hours -->
+<div class="wave" aria-hidden="true" style="background:#0F0F1A">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none" height="64">
+    <path d="M0,32 C480,0 960,64 1440,32 L1440,64 L0,64 Z" fill="#07070E"/>
+  </svg>
+</div>
+
+<!-- ═══ HORAIRES ═══ -->
+<section class="hours section" id="horaires" aria-label="Horaires d'ouverture">
+  <div class="inner">
+    <div class="hours-wrap">
+      <div class="sec-hd" style="text-align:center">
+        <p class="sec-eyebrow rv" style="justify-content:center">Horaires</p>
+        <h2 class="sec-title rv" style="text-align:center">Ouverts tous les soirs,<br>dès la golden hour.</h2>
+        <p class="sec-sub rv d1" style="margin:0 auto;text-align:center">Chaque soirée commence avec le coucher de soleil et se prolonge bien dans la nuit.</p>
+      </div>
+
+      <div class="hours-table rv d2" role="table" aria-label="Horaires d'ouverture hebdomadaires">
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Lundi</span>
+          <span class="hours-time" role="cell">18:00 – 02:00</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Mardi</span>
+          <span class="hours-time" role="cell">18:00 – 02:00</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Mercredi</span>
+          <span class="hours-time" role="cell">18:00 – 02:00</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Jeudi</span>
+          <span class="hours-time" role="cell">18:00 – 02:00</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Vendredi</span>
+          <span class="hours-time" role="cell">18:00 – 02:00</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Samedi</span>
+          <span class="hours-time" role="cell">18:00 – 02:00</span>
+        </div>
+        <div class="hours-row" role="row">
+          <span class="hours-day" role="cell">Dimanche</span>
+          <span class="hours-time" role="cell">18:00 – 01:00</span>
+        </div>
+      </div>
+      <p class="hours-note">Horaires susceptibles d'être modifiés les jours fériés &middot; Réservation recommandée le week-end</p>
+    </div>
+  </div>
+</section>
+
+<!-- wave hours → carte -->
+<div class="wave" aria-hidden="true" style="background:#07070E">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none" height="64">
+    <path d="M0,20 C360,64 1080,0 1440,44 L1440,64 L0,64 Z" fill="#0F0F1A"/>
+  </svg>
+</div>
+
+<!-- ═══ LA CARTE ═══ -->
+<section class="carte section" id="carte" aria-label="Notre carte de boissons">
+  <div class="inner">
+    <div class="sec-hd">
+      <p class="sec-eyebrow rv">La Carte</p>
+      <h2 class="sec-title rv">Chaque verre,<br>une histoire.</h2>
+      <p class="sec-sub rv d1">Une sélection soignée pour sublimer vos soirées en altitude.</p>
+    </div>
+
+    <div class="carte-grid">
+
+      <!-- Cocktails -->
+      <div class="carte-card rv">
+        <div class="carte-num" aria-hidden="true">01</div>
+        <div class="carte-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 3h14l-7 9-7-9z"/>
+            <line x1="12" y1="12" x2="12" y2="20"/>
+            <line x1="8" y1="20" x2="16" y2="20"/>
+          </svg>
+        </div>
+        <h3 class="carte-title">Cocktails Signature</h3>
+        <ul class="carte-items">
+          <li>Tangerine Sunset</li>
+          <li>Mediterranean Mule</li>
+          <li>Jasmine Spritz</li>
+          <li>Gammarth Sour</li>
+          <li>Rooftop Old Fashioned</li>
+          <li>Carthage Mojito</li>
+        </ul>
+      </div>
+
+      <!-- Vins -->
+      <div class="carte-card rv d1">
+        <div class="carte-num" aria-hidden="true">02</div>
+        <div class="carte-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 3h8l2 6a6 6 0 01-12 0L8 3z"/>
+            <line x1="12" y1="15" x2="12" y2="21"/>
+            <line x1="9" y1="21" x2="15" y2="21"/>
+          </svg>
+        </div>
+        <h3 class="carte-title">Vins &amp; Champagnes</h3>
+        <ul class="carte-items">
+          <li>Vins rouges tunisiens</li>
+          <li>Vins blancs &amp; rosés</li>
+          <li>Champagne à la flûte</li>
+          <li>Prosecco &amp; pétillants</li>
+          <li>Cuvées prestige en bouteille</li>
+        </ul>
+      </div>
+
+      <!-- Spiritueux -->
+      <div class="carte-card rv d2">
+        <div class="carte-num" aria-hidden="true">03</div>
+        <div class="carte-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="2" width="10" height="6" rx="1"/>
+            <path d="M7 8l-2 12h14L17 8"/>
+            <line x1="7" y1="13" x2="17" y2="13"/>
+          </svg>
+        </div>
+        <h3 class="carte-title">Spiritueux &amp; Bières</h3>
+        <ul class="carte-items">
+          <li>Whiskies &amp; Bourbons</li>
+          <li>Vodkas premium</li>
+          <li>Rhums sélectionnés</li>
+          <li>Gins botaniques</li>
+          <li>Bières pression &amp; bouteille</li>
+        </ul>
+      </div>
+
+      <!-- Mocktails -->
+      <div class="carte-card rv d3">
+        <div class="carte-num" aria-hidden="true">04</div>
+        <div class="carte-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="3.6" y1="9" x2="20.4" y2="9"/>
+            <line x1="3.6" y1="15" x2="20.4" y2="15"/>
+            <path d="M12 3a15 15 0 010 18"/>
+            <path d="M12 3a15 15 0 000 18"/>
+          </svg>
+        </div>
+        <h3 class="carte-title">Mocktails &amp; Softs</h3>
+        <ul class="carte-items">
+          <li>Virgin Tangerine</li>
+          <li>Limonade à la menthe fraîche</li>
+          <li>Jus de fruits pressés</li>
+          <li>Eaux pétillantes premium</li>
+          <li>Thé glacé maison</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- wave carte → gallery -->
+<div class="wave" aria-hidden="true" style="background:#0F0F1A">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none" height="64">
+    <path d="M0,44 C480,0 960,64 1440,20 L1440,64 L0,64 Z" fill="#07070E"/>
+  </svg>
+</div>
+
+<!-- ═══ GALERIE ═══ -->
+<section class="gallery section" id="galerie" aria-label="Galerie photos">
+  <div class="inner">
+    <div class="sec-hd">
+      <p class="sec-eyebrow rv">Galerie</p>
+      <h2 class="sec-title rv">L'atmosphère<br>en images.</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="g-item rv">
+        <img
+          src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEVL6TFUXKiroyswhPGeAyh-iOsHICEKtfFRZTnWrQ3zFCItt17zG_7uOmj3v0iyBK9rY-CQyuKcraAbcS8dxsVohrwoos6EbgDP9E8WxB2Nb_2dpJRdBNqL_gH4T7oHVQFBwwh=w1000-h1000-c-n"
+          alt="Vue panoramique depuis la terrasse du Tangerine Rooftop"
+          loading="lazy"
+        >
+      </div>
+      <div class="g-item rv d1">
+        <img
+          src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=80"
+          alt="Ambiance nocturne au bar en terrasse"
+          loading="lazy"
+        >
+      </div>
+      <div class="g-item rv d2">
+        <img
+          src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800&q=80"
+          alt="Cocktails signature du Tangerine Rooftop"
+          loading="lazy"
+        >
+      </div>
+      <div class="g-item rv d3">
+        <img
+          src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80"
+          alt="Soirée en hauteur au Tangerine Rooftop Gammarth"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- wave gallery → contact -->
+<div class="wave" aria-hidden="true" style="background:#07070E">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 64" preserveAspectRatio="none" height="64">
+    <path d="M0,32 C720,64 1080,0 1440,40 L1440,64 L0,64 Z" fill="#0F0F1A"/>
+  </svg>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact section" id="contact" aria-label="Contact et localisation">
+  <div class="inner">
+    <div class="contact-grid">
+
+      <div>
+        <p class="sec-eyebrow rv">Nous Trouver</p>
+        <h2 class="sec-title rv">Rejoignez-nous<br>en hauteur.</h2>
+        <p class="sec-sub rv d1">À Gammarth, au cœur de la côte nord de Tunis. Bienvenue au sommet.</p>
+
+        <div class="contact-items">
+          <div class="c-item rv">
+            <div class="c-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="c-label">Adresse</p>
+              <p class="c-val">Gammarth, Tunisie</p>
+            </div>
+          </div>
+          <div class="c-item rv d1">
+            <div class="c-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.05 1.18 2 2 0 012 .05h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="c-label">Téléphone</p>
+              <p class="c-val"><a href="tel:+21622222222">+216 22 222 222</a></p>
+            </div>
+          </div>
+          <div class="c-item rv d2">
+            <div class="c-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="c-label">Horaires</p>
+              <p class="c-val">Tous les soirs · 18h00 – 02h00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-btns rv">
+          <a href="tel:+21622222222" class="btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.05 1.18 2 2 0 012 .05h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Appeler
+          </a>
+          <a href="https://wa.me/21622222222" class="btn-outline" target="_blank" rel="noopener noreferrer" aria-label="Contacter via WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap rv d1">
+        <iframe
+          src="https://maps.google.com/maps?q=Gammarth+Tunis+Tunisie&output=embed&z=14"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation de Tangerine Rooftop à Gammarth, Tunis"
+          aria-label="Carte de localisation Google Maps"></iframe>
+        <div class="map-tint" aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-in">
+    <a href="#" class="footer-logo">TANGERINE <em>ROOFTOP</em></a>
+    <p class="footer-copy">&copy; 2024 Tangerine Rooftop &middot; Gammarth, Tunisie &middot; Tous droits réservés</p>
+    <ul class="footer-nav">
+      <li><a href="#experience">L'expérience</a></li>
+      <li><a href="#carte">La carte</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING CTA ═══ -->
+<div class="float-cta" id="floatCta" aria-label="Actions rapides">
+  <a href="tel:+21622222222" class="f-btn f-call" aria-label="Appeler le Tangerine Rooftop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.05 1.18 2 2 0 012 .05h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Appeler
+  </a>
+  <a href="https://wa.me/21622222222" class="f-btn f-wa" target="_blank" rel="noopener noreferrer" aria-label="Contacter via WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── nav + floating CTA ── */
+  var nav       = document.getElementById('nav');
+  var hero      = document.getElementById('hero');
+  var floatCta  = document.getElementById('floatCta');
+  var heroBg    = document.getElementById('heroBg');
+
+  function onScroll() {
+    var sy = window.scrollY;
+    nav.classList.toggle('scrolled', sy > 40);
+    var hBot = hero.getBoundingClientRect().bottom;
+    floatCta.classList.toggle('show', hBot < 0);
+    /* parallax hero bg */
+    if (sy < window.innerHeight * 1.2) {
+      heroBg.style.transform = 'scale(1.06) translateY(' + (sy * 0.28) + 'px)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── hamburger ── */
+  var burger   = document.getElementById('burger');
+  var mobMenu  = document.getElementById('mobMenu');
+
+  burger.addEventListener('click', function () {
+    var open = burger.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobMenu.classList.toggle('open', open);
+  });
+
+  mobMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      mobMenu.classList.remove('open');
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!burger.contains(e.target) && !mobMenu.contains(e.target)) {
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      mobMenu.classList.remove('open');
+    }
+  });
+
+  /* ── scroll reveal via IntersectionObserver ── */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+
+})();
+</script>
+</body>
+</html>
